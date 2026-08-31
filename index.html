@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07101d">
+<title>Janthra AI Starter Kit v2.0 — Refined App</title>
+<style>
+:root{--bg:#f5f7f8;--surface:#ffffff;--surface2:#fbfcfd;--text:#17232d;--muted:#6e7d88;--line:#e3e9ed;--accent:#246d7c;--accent2:#315c72;--ok:#2d7852;--warn:#95721b;--shadow:0 12px 38px rgba(24,44,56,.07);--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(135deg,#f7f9fa,#f2f5f7);color:var(--text);font:14px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+.app{display:flex;min-height:100vh}.sidebar{width:258px;position:sticky;top:0;height:100vh;background:#fff;border-right:1px solid var(--line);padding:18px 15px}.brand{display:flex;gap:11px;align-items:center;padding:4px 7px 22px}.logo{width:44px;height:44px;border-radius:14px;border:1px solid #d4dfe4;background:#f7fafb;display:grid;place-items:center;color:var(--accent);font-weight:900;font-size:18px}.brand b{font-size:16px}.brand small{display:block;color:var(--muted);font-size:11px}.nav-label{font-size:10px;color:#98a5ad;letter-spacing:.13em;padding:0 9px 8px}.nav{display:grid;gap:5px}.nav a{display:flex;gap:10px;align-items:center;padding:10px 11px;border:1px solid transparent;border-radius:11px;color:#63727d;transition:.15s}.nav a:hover,.nav a.active{background:#eef7f8;border-color:#d8eaec;color:#174f5d}.ico{width:22px;text-align:center;color:#78909b}.side-card{margin-top:20px;background:#f8fafb;border:1px solid var(--line);border-radius:12px;padding:11px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#55a273;margin-right:7px}
+.main{flex:1;width:100%;max-width:1500px;margin:auto;padding:25px}.top{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:18px}.top h1{font-size:27px;margin:0;letter-spacing:-.025em}.sub{color:var(--muted);margin-top:2px}.actions{display:flex;gap:7px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#34444f;box-shadow:0 2px 8px rgba(24,44,56,.035)}.btn:hover{border-color:#c5d2d9;background:#fbfcfd}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.view{display:none;animation:fade .18s ease}.view.active{display:block}@keyframes fade{from{opacity:.2;transform:translateY(3px)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:14px}.four{grid-template-columns:repeat(4,1fr)}.three{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1.45fr 1fr}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}.card h3,.card h2{margin:0 0 12px}.kicker{font-size:10px;color:#8a98a1;text-transform:uppercase;letter-spacing:.12em}.metric{font-size:30px;font-weight:820}.muted{color:var(--muted)}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #edf1f3}.row:last-child{border-bottom:0}.pill{font-size:11px;padding:4px 8px;border:1px solid var(--line);border-radius:999px}.ok{color:var(--ok);border-color:#cfe4d8}.warn{color:var(--warn);border-color:#e9dfbd}.field{width:100%;padding:10px 11px;border-radius:10px;border:1px solid var(--line);background:#fff;outline:none;color:var(--text)}.field:focus{border-color:#9fc4cb;box-shadow:0 0 0 3px #4d9dab10}
+.hero{padding:30px;border:1px solid #dae6e9;border-radius:23px;background:linear-gradient(135deg,#fff,#f3fafb)}.hero-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:18px;align-items:stretch}.hero h2{font-size:46px;line-height:1.04;max-width:770px;margin:7px 0 12px}.hero p{font-size:16px;color:#6a7a84;max-width:800px}.hero-art{min-height:250px;border-radius:19px;border:1px solid #d8e5e8;background:radial-gradient(circle at 50% 50%,#dff1f3 0 12%,transparent 13%),radial-gradient(circle at 50% 50%,transparent 0 25%,#cae4e8 26% 26.5%,transparent 27%),radial-gradient(circle at 50% 50%,transparent 0 40%,#dceaf0 41% 41.4%,transparent 42%),#f8fbfc;display:grid;place-items:center;color:#1d6574;font-size:28px;font-weight:800;letter-spacing:.16em}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}.chat{height:610px;display:flex;flex-direction:column}.messages{flex:1;overflow:auto}.bubble{max-width:78%;padding:10px 12px;border-radius:12px;margin:8px 0}.bubble.ai{background:#f1f8f9;border:1px solid #dcecee}.bubble.me{background:#e5f3f5;border:1px solid #cde4e7;margin-left:auto}.composer{display:flex;gap:8px}.composer input{flex:1}.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:10px;border-bottom:1px solid #edf1f3}.table th{font-size:12px;color:#7d8c96}.code{white-space:pre-wrap;background:#f7fafb;border:1px solid #e1e8eb;border-radius:11px;padding:12px;font:12px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}.progress{height:9px;border-radius:999px;overflow:hidden;background:#edf1f3;border:1px solid #e2e8eb}.bar{height:100%;background:linear-gradient(90deg,#3b8494,#56758a)}.timeline{display:grid;gap:11px}.item{display:flex;gap:10px}.node{width:28px;height:28px;flex:none;border:1px solid #cfe0e4;border-radius:9px;display:grid;place-items:center;color:var(--accent);background:#f7fbfc}.callout{padding:13px;border:1px solid #dce7ea;border-radius:12px;background:#f8fbfc}.modal{position:fixed;inset:0;background:#24364155;display:none;place-items:center;padding:20px;z-index:50}.modal.show{display:grid}.modalbox{width:min(580px,100%);background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 28px 70px rgba(16,32,44,.18)}.modalhead{display:flex;justify-content:space-between;align-items:center}.toast{position:fixed;right:20px;bottom:20px;display:none;background:#19363e;color:#fff;padding:10px 13px;border-radius:10px;z-index:60}footer{padding:20px 0 5px;color:#8897a0;font-size:12px}
+@media(max-width:1050px){.four{grid-template-columns:repeat(2,1fr)}.two,.hero-grid{grid-template-columns:1fr}.sidebar{width:84px}.brand div:last-child,.nav .label,.nav-label,.side-card{display:none}.nav a{justify-content:center}}@media(max-width:650px){.four,.three,.cards{grid-template-columns:1fr}.main{padding:14px}.top{flex-direction:column}.hero h2{font-size:36px}.sidebar{width:64px;padding:11px}.nav a{padding:11px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">J</div><div><b>Janthra AI</b><small>Starter Kit v2.0</small></div></div>
+  <div class="nav-label">CONTROL CENTER</div>
+  <nav class="nav" id="nav">
+    <a href="#overview" data-view="overview"><span class="ico">◈</span><span class="label">Overview</span></a>
+    <a href="#conversation" data-view="conversation"><span class="ico">◉</span><span class="label">Conversation</span></a>
+    <a href="#knowledge" data-view="knowledge"><span class="ico">⌘</span><span class="label">Knowledge</span></a>
+    <a href="#workflow" data-view="workflow"><span class="ico">↯</span><span class="label">Workflow</span></a>
+    <a href="#memory" data-view="memory"><span class="ico">◌</span><span class="label">Memory</span></a>
+    <a href="#security" data-view="security"><span class="ico">◇</span><span class="label">Security</span></a>
+    <a href="#analytics" data-view="analytics"><span class="ico">▥</span><span class="label">Analytics</span></a>
+    <a href="#settings" data-view="settings"><span class="ico">⚙</span><span class="label">Settings</span></a>
+  </nav>
+  <div class="nav-label">PRODUCT</div>
+  <nav class="nav">
+    <a href="#product" data-view="product"><span class="ico">◆</span><span class="label">Product Demo</span></a>
+    <a href="#docs" data-view="docs"><span class="ico">▤</span><span class="label">Documentation</span></a>
+  </nav>
+  <div class="side-card"><span class="dot"></span><b>Demo Online</b><div class="muted">Single-file • local UI</div></div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div class="title"><h1 id="title">Overview</h1><div class="subtitle" id="subtitle">Connected Vertical AI control center</div></div>
+  <div class="actions"><a class="btn" href="#product">Product</a><a class="btn primary" href="#conversation">New Chat</a><button class="btn" onclick="openStatus()">System Status</button></div>
+</header>
+
+<section class="view active" id="view-overview">
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker">Vertical AI Control Center</div>
+        <h2>One interface for your entire Janthra AI foundation.</h2>
+        <p>หน้าเว็บเดียวรวมทุกโมดูลหลักของ Janthra AI Starter Kit v2.0 พร้อม navigation, interaction, visual system และ layout ที่ออกแบบให้ต่อยอดเป็นระบบจริงได้</p>
+        <div class="hero-badges"><span class="badge">Core</span><span class="badge">Memory</span><span class="badge">Knowledge / RAG</span><span class="badge">Workflow</span><span class="badge">Hero Security</span><span class="badge">Analytics</span></div>
+        <a class="btn primary" href="#conversation">เริ่มทดลองระบบ</a>
+        <a class="btn" href="#docs">ดูโครงสร้าง</a>
+      </div>
+      <div class="orb"><div class="orb-center">JANTHRA</div></div>
+    </div>
+  </div>
+  <div class="grid four" style="margin-top:14px">
+    <div class="card"><div class="kicker">Active Sessions</div><div class="metric">128</div><div class="muted">+12.5% today</div></div>
+    <div class="card"><div class="kicker">Knowledge Sources</div><div class="metric">2,481</div><div class="muted">97% indexed</div></div>
+    <div class="card"><div class="kicker">Workflow Runs</div><div class="metric">947</div><div class="muted">91% completed</div></div>
+    <div class="card"><div class="kicker">Security Baseline</div><div class="metric">92%</div><div class="muted">demo score</div></div>
+  </div>
+  <div class="grid two" style="margin-top:14px">
+    <div class="card"><h3>Connected Architecture</h3><div class="timeline">
+      <div class="item"><div class="i">1</div><div><b>Experience Layer</b><div class="muted">Web / Mobile → Conversation</div></div></div>
+      <div class="item"><div class="i">2</div><div><b>Orchestration Layer</b><div class="muted">Session → AI Orchestrator → Policy</div></div></div>
+      <div class="item"><div class="i">3</div><div><b>Core Engines</b><div class="muted">Memory ↔ Knowledge ↔ Decision ↔ Workflow</div></div></div>
+      <div class="item"><div class="i">4</div><div><b>Governance</b><div class="muted">Security → Audit → Analytics</div></div></div>
+    </div></div>
+    <div class="card"><h3>Module Navigator</h3>
+      <div class="row"><span>Conversation</span><a class="btn" href="#conversation">Open</a></div>
+      <div class="row"><span>Knowledge</span><a class="btn" href="#knowledge">Open</a></div>
+      <div class="row"><span>Workflow</span><a class="btn" href="#workflow">Open</a></div>
+      <div class="row"><span>Security</span><a class="btn" href="#security">Open</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-conversation">
+  <div class="grid two">
+    <div class="card chat"><h3>Conversation Engine</h3><div class="messages" id="messages"><div class="bubble ai">สวัสดีค่ะ 👋 นี่คือหน้าต่าง Conversation ของ Janthra v2.0 ลองส่งข้อความได้เลยค่ะ</div></div><div class="composer"><input class="field" id="chatInput" placeholder="พิมพ์ข้อความ..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn primary" onclick="sendChat()">Send</button></div></div>
+    <div class="card"><h3>Context Pipeline</h3>
+      <div class="row"><span>Session Manager</span><span class="pill ok">READY</span></div>
+      <div class="row"><span>Intent Detection</span><span class="pill ok">READY</span></div>
+      <div class="row"><span>Knowledge Retrieval</span><span class="pill ok">READY</span></div>
+      <div class="row"><span>Memory</span><span class="pill ok">READY</span></div>
+      <div class="row"><span>Tool Approval</span><span class="pill warn">GATED</span></div>
+      <h3 style="margin-top:18px">Trace</h3><div id="trace" class="code">waiting...</div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-knowledge">
+  <div class="card"><div class="actions" style="margin-bottom:12px"><input class="field" id="kbq" placeholder="ค้นหาเอกสาร / knowledge..." oninput="renderKB()"><button class="btn" onclick="toast('Re-index completed')">Re-index</button></div>
+  <table class="table"><thead><tr><th>Source</th><th>Type</th><th>Status</th><th>Chunks</th><th>Quality</th></tr></thead><tbody id="kbrows"></tbody></table></div>
+  <div class="cards"><div class="card"><h3>Retrieval</h3><div class="metric">96%</div><div class="muted">demo relevance</div></div><div class="card"><h3>Indexed</h3><div class="metric">2,481</div><div class="muted">sources / documents</div></div><div class="card"><h3>Citations</h3><div class="metric">100%</div><div class="muted">trace-ready mock</div></div></div>
+</section>
+
+<section class="view" id="view-workflow">
+  <div class="grid two">
+    <div class="card"><h3>Vertical AI Intake</h3>
+      <div class="row"><span>01 Intent Detection</span><span class="pill ok">PASS</span></div>
+      <div class="row"><span>02 Knowledge Retrieval</span><span class="pill ok">PASS</span></div>
+      <div class="row"><span>03 Reasoning</span><span class="pill ok">PASS</span></div>
+      <div class="row"><span>04 Policy Gate</span><span id="policy" class="pill warn">READY</span></div>
+      <div class="row"><span>05 Audit</span><span id="audit" class="pill">WAITING</span></div>
+      <button class="btn primary" onclick="runWorkflow()">Run Workflow</button>
+    </div>
+    <div class="card"><h3>Execution Trace</h3><div id="wlog" class="code">No execution yet.</div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>Workflow Design Canvas</h3><div class="cards"><div class="card"><b>Trigger</b><p class="muted">User Request</p></div><div class="card"><b>Planner</b><p class="muted">AI Orchestrator</p></div><div class="card"><b>Policy</b><p class="muted">Security / Approval</p></div></div></div>
+</section>
+
+<section class="view" id="view-memory">
+  <div class="grid three"><div class="card"><div class="kicker">Working Memory</div><div class="metric">24</div><div class="muted">active items</div></div><div class="card"><div class="kicker">Long-term Memory</div><div class="metric">1,842</div><div class="muted">records</div></div><div class="card"><div class="kicker">Retention</div><div class="metric">90d</div><div class="muted">demo policy</div></div></div>
+  <div class="grid two" style="margin-top:14px"><div class="card"><h3>Memory Timeline</h3><div class="row"><span>Preference updated</span><span class="muted">2m</span></div><div class="row"><span>Conversation summary stored</span><span class="muted">8m</span></div><div class="row"><span>Knowledge reference linked</span><span class="muted">12m</span></div><div class="row"><span>Session initialized</span><span class="muted">18m</span></div></div><div class="card"><h3>Memory Policy</h3><div class="row"><span>Access Control</span><span class="pill ok">ENABLED</span></div><div class="row"><span>Deletion</span><span class="pill ok">SUPPORTED</span></div><div class="row"><span>Retention</span><span class="pill ok">90 DAYS</span></div><button class="btn" onclick="toast('Retention policy check passed')">Check Retention</button></div></div>
+</section>
+
+<section class="view" id="view-security">
+  <div class="grid two"><div class="card"><h3>Hero Security Baseline</h3>
+    <div class="row"><span>MFA / Identity</span><span class="pill ok">PASS</span></div><div class="row"><span>RBAC / Authorization</span><span class="pill ok">PASS</span></div><div class="row"><span>Secret Management</span><span class="pill ok">PASS</span></div><div class="row"><span>Rate Limiting</span><span class="pill ok">PASS</span></div><div class="row"><span>Prompt Injection Defense</span><span class="pill warn">REVIEW</span></div><div class="row"><span>Tenant Isolation</span><span class="pill warn">REVIEW</span></div>
+  </div><div class="card"><h3>Baseline Score</h3><div class="metric">92%</div><div class="progress"><div class="bar" style="width:92%"></div></div><p class="muted">Demo visualization only — not a security certification.</p><button class="btn primary" onclick="toast('Security review started')">Start Review</button></div></div>
+  <div class="cards"><div class="card"><h3>Identity</h3><p class="muted">MFA, OIDC/OAuth, sessions, revocation</p></div><div class="card"><h3>Data</h3><p class="muted">Encryption, retention, backups, restore</p></div><div class="card"><h3>AI Safety</h3><p class="muted">Tool allowlists, validation, approval gates</p></div></div>
+</section>
+
+<section class="view" id="view-analytics">
+  <div class="grid four"><div class="card"><div class="kicker">AI Requests</div><div class="metric">24,532</div><div class="muted">7-day demo</div></div><div class="card"><div class="kicker">Success</div><div class="metric">98.6%</div><div class="muted">simulated</div></div><div class="card"><div class="kicker">Avg Response</div><div class="metric">1.8s</div><div class="muted">mock provider</div></div><div class="card"><div class="kicker">Grounding</div><div class="metric">96%</div><div class="muted">evaluation mock</div></div></div>
+  <div class="grid two" style="margin-top:14px"><div class="card"><h3>Request Trend</h3><div class="bars" id="bars"></div></div><div class="card"><h3>Quality Signals</h3><div class="row"><span>Grounding</span><b>96%</b></div><div class="row"><span>Tool Correctness</span><b>97%</b></div><div class="row"><span>Safety</span><b>99%</b></div><div class="row"><span>Clarity</span><b>95%</b></div></div></div>
+</section>
+
+<section class="view" id="view-settings">
+  <div class="grid two"><div class="card"><h3>AI Provider</h3><label class="muted">Provider<input class="field" id="provider" value="YOUR_PROVIDER"></label><br><label class="muted">Model<input class="field" id="model" value="YOUR_MODEL"></label><br><label class="muted">Environment<select class="field" id="env"><option>development</option><option>staging</option><option>production</option></select></label><br><button class="btn primary" onclick="saveSettings()">Save Local Settings</button></div>
+  <div class="card"><h3>Runtime Controls</h3><div class="row"><span>Audit</span><span class="pill ok">ON</span></div><div class="row"><span>Approval Gate</span><span class="pill ok">ON</span></div><div class="row"><span>External API</span><span class="pill warn">OFF</span></div><div class="row"><span>Environment</span><span class="pill">DEMO</span></div></div></div>
+  <div class="card" style="margin-top:14px"><h3>Design Tokens</h3><div class="chips"><span class="chip">Dark Space</span><span class="chip">Glass Panels</span><span class="chip">Cyan Accent</span><span class="chip">Rounded 18px</span><span class="chip">Soft Shadows</span><span class="chip">Responsive Grid</span></div></div>
+</section>
+
+<section class="view" id="view-product">
+  <div class="hero"><div class="hero-grid"><div><div class="kicker">PRODUCT DEMO</div><h2>Janthra AI Starter Kit v2.0</h2><p>Full Package / Direct-Sale Edition — architecture, prompts, workflows, security baseline, dashboard and documentation.</p><div class="actions"><a class="btn primary" href="#overview">Open App</a><a class="btn" href="#docs">Read Docs</a></div></div><div class="orb"><div class="orb-center">v2.0</div></div></div></div>
+  <div class="cards"><div class="card"><h3>Core</h3><p class="muted">Modular Vertical AI architecture + module contracts</p></div><div class="card"><h3>Prompt Library</h3><p class="muted">Orchestrator, RAG, decision, safety and evaluator prompts</p></div><div class="card"><h3>Workflow Specs</h3><p class="muted">Intake, RAG, agent, approval, security and evaluation</p></div></div>
+  <div class="grid two" style="margin-top:14px"><div class="card"><h3>What's Inside</h3><div class="row"><span>Connected UI</span><span class="pill ok">INCLUDED</span></div><div class="row"><span>Hero Security</span><span class="pill ok">INCLUDED</span></div><div class="row"><span>API / Config</span><span class="pill ok">INCLUDED</span></div><div class="row"><span>Documentation</span><span class="pill ok">INCLUDED</span></div></div><div class="card"><h3>Positioning</h3><div class="callout">Development foundation / UI prototype. Live AI, database, authentication and backend infrastructure must be connected separately.</div></div></div>
+</section>
+
+<section class="view" id="view-docs">
+  <div class="grid two"><div class="card"><h3>Documentation Center</h3><div class="row"><span>Quick Start</span><a class="btn" href="#docs">Read</a></div><div class="row"><span>Core Architecture</span><a class="btn" href="#docs">Read</a></div><div class="row"><span>Implementation</span><a class="btn" href="#docs">Read</a></div><div class="row"><span>Security Baseline</span><a class="btn" href="#security">Open</a></div></div><div class="card"><h3>Build Boundary</h3><div class="row"><span>UI / Navigation</span><span class="pill ok">COMPLETE</span></div><div class="row"><span>Mock Interactions</span><span class="pill ok">READY</span></div><div class="row"><span>AI Backend</span><span class="pill warn">TO CONNECT</span></div><div class="row"><span>Production Security</span><span class="pill warn">REVIEW REQUIRED</span></div></div></div>
+  <div class="card" style="margin-top:14px"><h3>Core Flow</h3><div class="code">Experience → Conversation → Session → Orchestrator
+→ Memory / Knowledge / Decision / Workflow / Security
+→ Policy → Audit → Response</div></div>
+  <div class="cards"><div class="card"><h3>Quick Start</h3><p class="muted">เปิด Overview → ทดลอง Conversation → รัน Workflow → ตรวจ Security → ตั้งค่า Provider</p></div><div class="card"><h3>Implementation</h3><p class="muted">ต่อ model adapter, memory, vector store, tools, auth, observability และ backend services</p></div><div class="card"><h3>Release</h3><p class="muted">ทดสอบ evaluation set, regression, security และ deployment gate ก่อน production</p></div></div>
+</section>
+
+<footer>Janthra AI Starter Kit v2.0 • Single HTML File • Connected Multi-Module UI • Frontend / Mock Backend</footer>
+</main>
+</div>
+
+<div class="modal" id="modal"><div class="modalbox"><div class="modalhead"><h3>System Status</h3><button class="btn" onclick="closeStatus()">Close</button></div><div class="row"><span>UI</span><span class="pill ok">ONLINE</span></div><div class="row"><span>Navigation</span><span class="pill ok">CONNECTED</span></div><div class="row"><span>External AI</span><span class="pill warn">NOT CONNECTED</span></div><div class="row"><span>Data</span><span class="pill warn">MOCK</span></div><p class="muted">ไฟล์เดียวนี้ทำหน้าที่เป็น SPA-style frontend preview โดยไม่ต้องพึ่งไฟล์ HTML หลายไฟล์</p></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const meta={
+ overview:["Overview","Connected Vertical AI control center"],
+ conversation:["Conversation","Conversation Engine + context + trace"],
+ knowledge:["Knowledge","Knowledge base and retrieval"],
+ workflow:["Workflow","Workflow runner and execution trace"],
+ memory:["Memory","Working, session and long-term memory"],
+ security:["Security","Hero Security baseline"],
+ analytics:["Analytics","Usage and quality overview"],
+ settings:["Settings","Local demo configuration"],
+ product:["Product Demo","Direct-sale product preview"],
+ docs:["Documentation","Architecture, quick start and build boundary"]
+};
+function go(v){
+  document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));
+  const el=document.getElementById("view-"+v);
+  if(el) el.classList.add("active");
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("active",a.dataset.view===v));
+  document.getElementById("title").textContent=meta[v]?.[0]||"Janthra AI";
+  document.getElementById("subtitle").textContent=meta[v]?.[1]||"";
+  if(v==="knowledge")renderKB();
+  if(v==="analytics")renderBars();
+}
+function route(){
+  const v=(location.hash||"#overview").slice(1);
+  go(meta[v]?v:"overview");
+}
+window.addEventListener("hashchange",route);
+
+function sendChat(){
+  const input=document.getElementById("chatInput"),text=input.value.trim();if(!text)return;
+  const m=document.getElementById("messages");
+  const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  m.insertAdjacentHTML("beforeend",'<div class="bubble me">'+esc(text)+'</div>');
+  input.value="";
+  setTimeout(()=>{
+    m.insertAdjacentHTML("beforeend",'<div class="bubble ai">รับข้อความแล้วค่ะ ระบบจำลอง Orchestrator → Knowledge → Policy → Response ทำงานสำเร็จ</div>');
+    m.scrollTop=m.scrollHeight;
+    document.getElementById("trace").textContent="trace-"+Date.now()+"\\nintent.detect PASS\\nknowledge.retrieve PASS\\npolicy.validate PASS\\nresponse.generate PASS\\naudit.record PASS";
+  },350);
+}
+const kb=[
+ ["Core Blueprint","MD","READY",186,"96%"],["Prompt Library","MD","READY",92,"98%"],
+ ["Workflow Specs","JSON","READY",64,"95%"],["Hero Security","MD","REVIEW",41,"93%"],
+ ["Product Guide","DOC","READY",27,"97%"],["API Contract","JSON","READY",18,"99%"]
+];
+function renderKB(){
+  const q=(document.getElementById("kbq")?.value||"").toLowerCase();
+  document.getElementById("kbrows").innerHTML=kb.filter(r=>r.join(" ").toLowerCase().includes(q)).map(r=>
+  `<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="pill ${r[2]==="READY"?"ok":"warn"}">${r[2]}</span></td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join("");
+}
+function runWorkflow(){
+  const log=document.getElementById("wlog");
+  log.textContent="execution-started...";
+  setTimeout(()=>{
+    log.textContent="execution-"+Date.now()+"\\nintent.detect PASS\\nknowledge.retrieve PASS\\nreasoning.generate PASS\\npolicy.validate PASS\\naudit.record PASS\\n\\nSTATUS: COMPLETED";
+    const p=document.getElementById("policy"),a=document.getElementById("audit");
+    p.textContent="PASS";p.className="pill ok";a.textContent="RECORDED";a.className="pill ok";
+  },500);
+}
+function renderBars(){
+  const vals=[35,42,49,46,58,63,70,66,77,84,81,92];
+  document.getElementById("bars").innerHTML=vals.map((v,i)=>
+  `<div class="b"><span>D${i+1}</span><div class="progress"><div class="bar" style="width:${v}%"></div></div><span>${v}</span></div>`).join("");
+}
+function saveSettings(){
+  localStorage.setItem("janthraProvider",document.getElementById("provider").value);
+  localStorage.setItem("janthraModel",document.getElementById("model").value);
+  localStorage.setItem("janthraEnv",document.getElementById("env").value);
+  toast("บันทึกลง LocalStorage แล้ว");
+}
+if(localStorage.janthraProvider)document.getElementById("provider").value=localStorage.janthraProvider;
+if(localStorage.janthraModel)document.getElementById("model").value=localStorage.janthraModel;
+if(localStorage.janthraEnv)document.getElementById("env").value=localStorage.janthraEnv;
+
+function openStatus(){document.getElementById("modal").classList.add("show")}
+function closeStatus(){document.getElementById("modal").classList.remove("show")}
+function toast(t){const e=document.getElementById("toast");e.textContent=t;e.style.display="block";clearTimeout(window.__t);window.__t=setTimeout(()=>e.style.display="none",1900)}
+route();
+</script>
+</body>
+</html>
